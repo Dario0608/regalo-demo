@@ -1,0 +1,1232 @@
+/* --- MÓDULO MUSEO DE CINE (TV CRT + LECTOR DVD + ESTANTERÍAS) --- */
+.vista--cine {
+  padding: 0;
+  background: #100c0a;
+}
+
+.vista--cine [hidden] {
+  display: none !important;
+}
+
+/* Fondo de salón nocturno desenfocado */
+.cine-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #120d0a;
+  background-image:
+    linear-gradient(to bottom, rgba(14, 10, 8, 0.56), rgba(10, 7, 6, 0.9)),
+    url("../assets/cine/fondo-salon.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(2.5px) saturate(1.06);
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.cine-contenedor {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1220px);
+  margin: 0 auto;
+  min-height: 100%;
+  padding: 4.75rem 1.5rem 3.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+/* --- SALA SUPERIOR: TV + FICHA --- */
+.cine-escenario {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(320px, 650px) 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+/* Contenedor proporcional exacto a tv-dvd.png (4:3) */
+.tv-conjunto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  user-select: none;
+  filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.82));
+}
+
+.tv-hardware-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* --- PANTALLA CRT ENCAJADA EN EL MARCO DEL TELEVISOR --- */
+.crt-pantalla {
+  position: absolute;
+  left: 24.4%;
+  top: 15.5%;
+  width: 51.2%;
+  height: 51.3%;
+  border-radius: 3% / 4%;
+  overflow: hidden;
+  background: #030406;
+  font-family: "VT323", "Lucida Console", "Courier New", monospace;
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.96),
+    inset 0 0 8px rgba(0, 0, 0, 0.9),
+    0 0 28px rgba(110, 165, 255, 0.08);
+  z-index: 3;
+}
+
+.tv-conjunto.is-on .crt-pantalla {
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.9),
+    0 0 38px rgba(120, 175, 255, 0.16);
+}
+
+/* Pantalla apagada (tubo de vidrio oscuro apagado) */
+.crt-off {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: radial-gradient(circle at 38% 30%, #1c2026 0%, #0a0c0f 65%, #050608 100%);
+}
+
+/* Breve nieve analógica al cambiar señal o cargar disco */
+.crt-static {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    repeating-radial-gradient(circle at 17% 32%, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 2px, rgba(0, 0, 0, 0.35) 2px 4px);
+  background-size: 90px 90px, 100% 4px;
+}
+
+.crt-static.is-active {
+  animation: crt-nieve 0.38s steps(6) forwards;
+}
+
+@keyframes crt-nieve {
+  0%   { opacity: 0.72; background-position: 0 0, 0 0; }
+  35%  { opacity: 0.55; background-position: 24px -18px, 0 2px; }
+  70%  { opacity: 0.35; background-position: -19px 27px, 0 1px; }
+  100% { opacity: 0;    background-position: 12px -9px, 0 0; }
+}
+
+/* Flash horizontal de tubo CRT al encender/apagar */
+.crt-power-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 45%,
+    rgba(230, 248, 255, 0.95) 49.5%,
+    #ffffff 50%,
+    rgba(230, 248, 255, 0.95) 50.5%,
+    transparent 55%
+  );
+}
+
+.crt-power-flash.is-flashing {
+  animation: crt-flash 0.36s ease-out forwards;
+}
+
+@keyframes crt-flash {
+  0%   { opacity: 0.95; transform: scaleY(0.14) scaleX(0.32); }
+  40%  { opacity: 1;    transform: scaleY(0.24) scaleX(1.04); }
+  100% { opacity: 0;    transform: scaleY(2.2) scaleX(1); }
+}
+
+/* Líneas de escaneo CRT, rejilla fósforo y curvatura de vidrio */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.52) 100%),
+    linear-gradient(122deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 26%, transparent 28%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* --- 1. SALVAPANTALLAS REAL DE LECTOR DVD --- */
+.crt-standby {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #020305;
+  overflow: hidden;
+}
+
+.crt-av-osd {
+  position: absolute;
+  top: 6%;
+  left: 5%;
+  z-index: 3;
+  font-size: clamp(0.85rem, 1.55vw, 1.25rem);
+  letter-spacing: 0.08em;
+  color: #4ade80;
+  text-shadow: 2px 2px 0 #000, 0 0 8px rgba(74, 222, 128, 0.45);
+  pointer-events: none;
+}
+
+.dvd-logo-mover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 31%;
+  color: #38bdf8;
+  will-change: transform;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+.dvd-logo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.crt-standby-msg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5.5%;
+  z-index: 3;
+  text-align: center;
+  font-size: clamp(0.72rem, 1.2vw, 1rem);
+  letter-spacing: 0.12em;
+  color: rgba(235, 240, 248, 0.65);
+  text-shadow: 2px 2px 0 #000;
+  pointer-events: none;
+}
+
+/* --- 2. PANTALLA AZUL CLÁSICA DE CARGA --- */
+.crt-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #0a1e8c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: clamp(1rem, 1.7vw, 1.45rem);
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.crt-loading-dot {
+  width: 9px;
+  height: 9px;
+  background: #facc15;
+  box-shadow: 2px 2px 0 #000;
+  animation: parpadeo-carga 0.45s steps(2) infinite;
+}
+
+@keyframes parpadeo-carga {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* --- 3. MENÚ DE DVD ANALÓGICO (2001) --- */
+.crt-menu {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #050608;
+}
+
+.crt-menu-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45) contrast(1.12) saturate(0.92);
+}
+
+.crt-menu-capa {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 7% 7.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.45) 62%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+.crt-menu-formato {
+  display: inline-block;
+  font-size: clamp(0.75rem, 1.25vw, 1.05rem);
+  letter-spacing: 0.12em;
+  color: #4ade80;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 0.1rem;
+}
+
+.crt-menu-head h3 {
+  font-size: clamp(1.25rem, 2.55vw, 2.15rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fffef5;
+  text-shadow:
+    2px 2px 0 #000,
+    -1px 0 0 rgba(255, 60, 60, 0.35),
+    1px 0 0 rgba(60, 160, 255, 0.35);
+}
+
+.crt-menu-head p {
+  font-size: clamp(0.8rem, 1.3vw, 1.08rem);
+  color: #cbd5e1;
+  text-shadow: 2px 2px 0 #000;
+  margin-top: 0.15rem;
+  letter-spacing: 0.06em;
+}
+
+.crt-menu-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  max-width: 86%;
+}
+
+.crt-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: clamp(0.9rem, 1.6vw, 1.32rem);
+  letter-spacing: 0.08em;
+  padding: 0.12rem 0.4rem 0.12rem 0.15rem;
+  cursor: pointer;
+  text-align: left;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.crt-opt-arrow {
+  color: #facc15;
+  visibility: hidden;
+}
+
+.crt-opt:hover,
+.crt-opt:focus-visible {
+  outline: none;
+  background: #facc15;
+  color: #050608;
+  text-shadow: none;
+}
+
+.crt-opt:hover .crt-opt-arrow,
+.crt-opt:focus-visible .crt-opt-arrow {
+  visibility: visible;
+  color: #050608;
+}
+
+/* --- BARRA OSD SUPERIOR VERDE FÓSFORO (SIN BORDES REDONDEADOS) --- */
+.crt-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 4% 4.5% 2%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), transparent);
+}
+
+.crt-topbar-tag {
+  font-size: clamp(0.82rem, 1.4vw, 1.15rem);
+  color: #4ade80;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crt-topbar-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.crt-topbar-btn {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: clamp(0.76rem, 1.25vw, 1.02rem);
+  letter-spacing: 0.08em;
+  padding: 0.04rem 0.42rem;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.crt-topbar-btn:hover,
+.crt-topbar-btn:focus-visible {
+  outline: none;
+  background: #facc15;
+  border-color: #facc15;
+  color: #000000;
+  text-shadow: none;
+}
+
+/* --- 4. REPRODUCTOR DE VÍDEO DENTRO DEL CRT --- */
+.crt-video-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.crt-video,
+.crt-embed {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #000;
+}
+
+.crt-video {
+  object-fit: contain;
+}
+
+.crt-video-vacio {
+  width: 100%;
+  height: 100%;
+  background: #0a1e8c;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: #ffffff;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.crt-ext-btn {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border: 2px solid #facc15;
+  background: #000;
+  color: #facc15;
+  text-decoration: none;
+  font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+  letter-spacing: 0.08em;
+}
+
+.crt-ext-btn:hover {
+  background: #facc15;
+  color: #000;
+}
+
+/* --- 5. GALERÍA DE PÓSTERS Y FRAMES DENTRO DEL CRT --- */
+.crt-galeria-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #040507;
+  overflow: hidden;
+}
+
+.crt-gal-bg {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  filter: blur(14px) brightness(0.26);
+  z-index: 1;
+}
+
+.crt-gal-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+}
+
+.crt-gal-pie {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  padding: 1.1rem 5% 4%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+}
+
+.crt-gal-pie p {
+  font-size: clamp(0.82rem, 1.35vw, 1.1rem);
+  color: #fffef0;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* --- 6. CURIOSIDADES (PANTALLA DE EXTRAS DE DVD CLÁSICO) --- */
+.crt-curiosidades-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #0b1642 0%, #050a24 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13% 6% 5%;
+}
+
+.crt-cur-cuerpo {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  max-height: 76%;
+  padding-right: 0.25rem;
+}
+
+.crt-cur-etiqueta {
+  font-size: clamp(0.76rem, 1.25vw, 1.02rem);
+  letter-spacing: 0.14em;
+  color: #facc15;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.crt-cur-cuerpo h4 {
+  font-size: clamp(1rem, 1.75vw, 1.45rem);
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.crt-cur-cuerpo p {
+  font-size: clamp(0.84rem, 1.38vw, 1.14rem);
+  color: #e2e8f0;
+  line-height: 1.22;
+  letter-spacing: 0.03em;
+  text-shadow: 1px 1px 0 #000;
+  margin-top: 0.2rem;
+}
+
+.crt-cur-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* --- LED DE LA TV --- */
+.tv-led {
+  position: absolute;
+  left: 55.6%;
+  top: 74.3%;
+  width: 1.1%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: 0 0 6px rgba(220, 38, 38, 0.85);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.tv-conjunto.is-on .tv-led {
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.95);
+}
+
+/* --- DISPLAY VFD LUMINOSO EN EL LECTOR DVD --- */
+.dvd-vfd {
+  position: absolute;
+  left: 44.3%;
+  top: 83.7%;
+  width: 14.3%;
+  height: 3.6%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  font-size: clamp(0.44rem, 0.78vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #5eead4;
+  text-shadow: 0 0 8px rgba(45, 212, 191, 0.85);
+  pointer-events: none;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tv-conjunto:not(.is-on) .dvd-vfd {
+  color: rgba(94, 234, 212, 0.16);
+  text-shadow: none;
+}
+
+/* --- ANIMACIÓN DEL DISCO ENTRANDO EN LA RANURA DEL LECTOR DVD --- */
+.dvd-bandeja-wrap {
+  position: absolute;
+  left: 22.1%;
+  top: 85.2%;
+  width: 16.4%;
+  height: 15%;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dvd-disco-anim {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  transform: translateY(-108%) rotateX(70deg) scale(0.92);
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.dvd-bandeja-wrap.is-inserting .dvd-disco-anim {
+  animation: insertar-dvd 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dvd-bandeja-wrap.is-ejecting .dvd-disco-anim {
+  animation: expulsar-dvd 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes insertar-dvd {
+  0%   { opacity: 0; transform: translateY(35%) rotateX(62deg) scale(1.02); }
+  22%  { opacity: 1; transform: translateY(8%)  rotateX(66deg) scale(0.98); }
+  75%  { opacity: 1; transform: translateY(-62%) rotateX(72deg) scale(0.92); }
+  100% { opacity: 0; transform: translateY(-108%) rotateX(74deg) scale(0.88); }
+}
+
+@keyframes expulsar-dvd {
+  0%   { opacity: 0; transform: translateY(-108%) rotateX(74deg) scale(0.88); }
+  30%  { opacity: 1; transform: translateY(-48%) rotateX(70deg) scale(0.94); }
+  75%  { opacity: 1; transform: translateY(12%)  rotateX(64deg) scale(1); }
+  100% { opacity: 0; transform: translateY(45%)  rotateX(60deg) scale(1.03); }
+}
+
+.dvd-disco-base {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dvd-disco-art {
+  position: absolute;
+  inset: 14%;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0.72;
+  mask-image: radial-gradient(circle, transparent 22%, black 24%);
+  -webkit-mask-image: radial-gradient(circle, transparent 22%, black 24%);
+}
+
+/* --- BOTONES FÍSICOS SOBRE LA TV Y EL LECTOR DVD --- */
+.dvd-hit {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  z-index: 9;
+  transition: background 0.14s ease, box-shadow 0.14s ease, transform 0.08s ease;
+}
+
+.dvd-hit:hover,
+.dvd-hit:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 0 2px rgba(255, 224, 175, 0.72);
+}
+
+.dvd-hit:active {
+  transform: translate(-50%, -50%) scale(0.9);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.dvd-hit--tvpower { left: 57.3%; top: 74.3%; width: 2.3%; aspect-ratio: 1 / 1; }
+.dvd-hit--power   { left: 61.8%; top: 85.4%; width: 2.4%; aspect-ratio: 1 / 1; }
+.dvd-hit--eject   { left: 64.9%; top: 85.4%; width: 2.1%; aspect-ratio: 1 / 1; }
+.dvd-hit--play    { left: 68.1%; top: 85.4%; width: 2.2%; aspect-ratio: 1 / 1; }
+.dvd-hit--pause   { left: 70.5%; top: 85.4%; width: 2.1%; aspect-ratio: 1 / 1; }
+.dvd-hit--stop    { left: 72.9%; top: 85.4%; width: 2.1%; aspect-ratio: 1 / 1; }
+.dvd-hit--prev    { left: 75.3%; top: 85.4%; width: 2.0%; aspect-ratio: 1 / 1; }
+.dvd-hit--next    { left: 77.5%; top: 85.4%; width: 2.0%; aspect-ratio: 1 / 1; }
+
+/* --- FICHA LATERAL Y SELECTOR CONTEXTUAL --- */
+.ficha-cine {
+  background: rgba(18, 13, 11, 0.76);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 230, 198, 0.14);
+  border-radius: 18px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.ficha-cine-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.ficha-cine h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  line-height: 1.15;
+  margin-top: 0.15rem;
+}
+
+.ficha-cine-meta {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  margin-top: 0.2rem;
+}
+
+.ficha-cine-nota {
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--acento);
+  color: rgba(244, 239, 230, 0.88);
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* Pestañas de modo del disco */
+.cine-modos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.25rem;
+  border-radius: 10px;
+}
+
+.cine-modo-btn {
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(244, 239, 230, 0.74);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.48rem 0.35rem;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.cine-modo-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cine-modo-btn.is-active {
+  background: var(--acento);
+  color: #16100c;
+}
+
+.cine-panel-dinamico {
+  border-top: 1px solid rgba(255, 230, 198, 0.12);
+  padding-top: 0.85rem;
+  max-height: 250px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #6b4c35 transparent;
+}
+
+.cine-panel-ayuda {
+  font-size: 0.86rem;
+  color: rgba(244, 239, 230, 0.65);
+  line-height: 1.5;
+}
+
+/* Lista de escenas o curiosidades */
+.cine-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.cine-lista-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.52rem 0.68rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(244, 239, 230, 0.86);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.cine-lista-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cine-lista-btn.is-current {
+  background: rgba(217, 119, 87, 0.18);
+  border-color: rgba(217, 119, 87, 0.55);
+  color: #fff;
+}
+
+.cine-lista-ep {
+  font-family: ui-monospace, "Consolas", monospace;
+  font-size: 0.72rem;
+  color: var(--acento);
+  flex-shrink: 0;
+}
+
+.cine-lista-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cine-lista-txt strong {
+  font-size: 0.84rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cine-lista-txt span {
+  font-size: 0.74rem;
+  color: rgba(244, 239, 230, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Miniaturas de pósters y frames en el panel lateral */
+.cine-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.cine-thumb-btn {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 0;
+  overflow: hidden;
+  background: #14100d;
+  cursor: pointer;
+}
+
+.cine-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cine-thumb-btn span {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  font-size: 0.6rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #f8fafc;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cine-thumb-btn.is-current {
+  border-color: var(--acento);
+}
+
+/* --- ESTANTERÍAS DE BLU-RAY Y DVD (PELÍCULAS + SERIES) --- */
+.estanterias-cine {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.estanteria-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.estanteria-rotulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.25rem;
+}
+
+.estanteria-etiqueta {
+  display: inline-block;
+  background: #1e40af;
+  color: #eff6ff;
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.34rem 0.85rem;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
+}
+
+.estanteria-etiqueta--serie {
+  background: #7c2d12;
+  color: #ffedd5;
+}
+
+.estanteria-contador {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+.estanteria-madera {
+  position: relative;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(24, 16, 12, 0.78) 0%, rgba(16, 11, 8, 0.92) 100%);
+  border: 1px solid rgba(150, 108, 76, 0.28);
+  box-shadow:
+    inset 0 18px 28px rgba(0, 0, 0, 0.55),
+    0 18px 34px rgba(0, 0, 0, 0.62);
+}
+
+.estanteria-fila {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.15rem;
+  min-height: 238px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 26px 20px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #73523a #1d140e;
+}
+
+.estanteria-vacia {
+  margin: auto;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(244, 239, 230, 0.5);
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+/* Balda frontal de madera oscura */
+.estanteria-balda {
+  height: 18px;
+  border-radius: 0 0 9px 9px;
+  background: linear-gradient(180deg, #6d4c35 0%, #4b3221 55%, #2f1e13 100%);
+  border-top: 2px solid #966b4c;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+}
+
+/* Caja realista de Blu-ray / DVD */
+.caja-disco {
+  position: relative;
+  flex: 0 0 124px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Disco holográfico que asoma por la derecha al pasar el ratón */
+.caja-disco-peek {
+  position: absolute;
+  top: 24%;
+  right: 4px;
+  width: 96px;
+  height: 96px;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.caja-disco:hover .caja-disco-peek,
+.caja-disco.is-current .caja-disco-peek {
+  transform: translateX(30px) rotate(35deg);
+}
+
+.caja-estuche {
+  position: relative;
+  z-index: 2;
+  width: 124px;
+  height: 184px;
+  border-radius: 6px 5px 5px 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #14161c;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 4px 0 6px rgba(255, 255, 255, 0.12),
+    -6px 10px 18px rgba(0, 0, 0, 0.72);
+}
+
+/* Cabecera azul translúcida de Blu-ray o negra de DVD */
+.caja-cabecera {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, "Consolas", monospace;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.92);
+  background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.caja-disco[data-formato="dvd"] .caja-cabecera {
+  background: linear-gradient(180deg, #27272a 0%, #09090b 100%);
+  color: rgba(244, 244, 245, 0.8);
+}
+
+.caja-portada-wrap {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: linear-gradient(155deg, #27272a, #0f172a);
+}
+
+.caja-portada-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Brillo diagonal de funda de plástico */
+.caja-portada-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.18) 0%, transparent 38%, transparent 100%);
+}
+
+.caja-info-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem 0.45rem 0.4rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+  color: #fff;
+}
+
+.caja-info-overlay strong {
+  display: block;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.caja-info-overlay span {
+  display: block;
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.caja-disco:hover,
+.caja-disco:focus-visible {
+  outline: none;
+  z-index: 12;
+  transform: translateY(-14px);
+}
+
+.caja-disco.is-current {
+  transform: translateY(-10px);
+  z-index: 10;
+}
+
+.caja-disco.is-current .caja-estuche {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 2px var(--acento), 0 12px 24px rgba(0, 0, 0, 0.85);
+}
+
+/* --- LIGHTBOX PARA VER PÓSTERS Y FRAMES EN ALTA CALIDAD --- */
+.cine-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(6, 5, 5, 0.94);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 3.5rem;
+}
+
+.cine-lightbox-figura {
+  max-width: min(92vw, 1100px);
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cine-lightbox-figura img {
+  max-width: 100%;
+  max-height: 78dvh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.85);
+}
+
+.cine-lightbox-figura figcaption {
+  font-size: 0.9rem;
+  color: rgba(244, 239, 230, 0.86);
+  text-align: center;
+}
+
+.cine-lightbox-close,
+.cine-lightbox-nav {
+  position: fixed;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(20, 16, 14, 0.8);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.cine-lightbox-close {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  width: 42px;
+  height: 42px;
+  font-size: 1.05rem;
+}
+
+.cine-lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  font-size: 1.6rem;
+}
+
+.cine-lightbox-nav--prev { left: 1rem; }
+.cine-lightbox-nav--next { right: 1rem; }
+
+/* --- ADAPTACIÓN TABLET Y MÓVIL --- */
+@media (max-width: 980px) {
+  .cine-escenario {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .estanterias-cine {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cine-contenedor {
+    padding: calc(4.2rem + env(safe-area-inset-top)) 0.9rem calc(3.5rem + env(safe-area-inset-bottom));
+    gap: 1.85rem;
+  }
+
+  .ficha-cine {
+    padding: 1.15rem;
+  }
+
+  .estanteria-fila {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    gap: 0.95rem;
+    padding: 22px 14px 14px;
+    min-height: 205px;
+  }
+
+  .caja-disco {
+    flex: 0 0 108px;
+    touch-action: pan-x pan-y;
+  }
+
+  .caja-estuche {
+    width: 108px;
+    height: 162px;
+  }
+
+  .caja-disco-peek {
+    display: none;
+  }
+
+  .cine-lightbox {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .cine-lightbox-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 1.35rem;
+  }
+}

@@ -130,15 +130,161 @@ const DATA = {
     { tipo: "video", archivo: "assets/fotos/galeria/53-2026-12-19.mp4", fecha: "19.12.2026", lugar: "", nota: "" }
   ],
 
-  cine: [
-    {
-      titulo: "Título de la película o serie",
-      director: "Dirección / Año",
-      frame: "assets/cine/frame1.jpg",
-      cita: "«Frase mítica de la escena.»",
-      comentario: "Por qué está en nuestro museo."
-    }
-  ],
+  cine: {
+    peliculas: [
+      {
+        titulo: "Call Me by Your Name",
+        director: "Luca Guadagnino",
+        anio: "2017",
+        formato: "bluray",
+        portada: "assets/cine/call-me-by-your-name/portada.jpg",
+        nota: "Verano eterno en Crema, bicicletas y el piano de Sufjan Stevens.",
+        embed: "https://drive.google.com/file/d/1THW40ew5wiZhefACgL2GLbp99xVrEv7g/preview",
+        galeria: [
+          {
+            tipo: "Póster",
+            imagen: "assets/cine/call-me-by-your-name/poster-alternativo.png",
+            descripcion: "Póster alternativo."
+          },
+          {
+            tipo: "Frame",
+            imagen: "assets/cine/call-me-by-your-name/frame.jpg"
+          }
+        ],
+        curiosidades: [
+          {
+            etiqueta: "Cámara",
+            titulo: "Una sola lente de 35 mm",
+            texto: "Toda la película se rodó en película de 35 mm y utilizando únicamente una lente de 35 mm, para acercar la mirada a la perspectiva natural del ojo humano."
+          },
+          {
+            etiqueta: "Preparación",
+            titulo: "Clases intensivas en Italia",
+            texto: "Timothée Chalamet llegó a Crema cinco semanas antes del rodaje para practicar italiano, tocar el piano y la guitarra, y convivir en el mismo pueblo donde filmarían."
+          }
+        ]
+      },
+      {
+        titulo: "Fantastic Mr. Fox",
+        director: "Wes Anderson",
+        anio: "2009",
+        formato: "bluray",
+        portada: "assets/cine/fantastic-mr-fox/portada.jpg",
+        nota: "Otoño hecho a mano fotograma a fotograma.",
+        video: "assets/cine/fantastic-mr-fox/escena.mp4",
+        // embed: "https://drive.google.com/file/d/TU_ID_AQUI/preview",
+        galeria: [
+          {
+            tipo: "Póster",
+            imagen: "assets/cine/fantastic-mr-fox/poster-1.jpg",
+            descripcion: "Arte principal en paleta ocre y mostaza."
+          },
+          {
+            tipo: "Frame",
+            imagen: "assets/cine/fantastic-mr-fox/frame-1.jpg",
+            descripcion: "El encuentro con el lobo en la colina."
+          }
+        ],
+        curiosidades: [
+          {
+            etiqueta: "Sonido",
+            titulo: "Voces grabadas al aire libre",
+            texto: "En lugar de encerrar a los actores en una cabina de estudio, Wes Anderson grabó los diálogos en una granja real, caminando por el campo, cavando y subiendo a desvanes."
+          },
+          {
+            etiqueta: "Stop-motion",
+            titulo: "Más de 500 marionetas",
+            texto: "Se construyeron cientos de figuras artesanales en seis escalas distintas; el pelo de los zorros se dejaba mover ligeramente entre fotos a propósito para que se notara el tacto humano."
+          }
+        ]
+      }
+    ],
+
+    series: [
+      {
+        titulo: "Stranger Things",
+        creador: "Hermanos Duffer",
+        anio: "2016",
+        formato: "dvd",
+        portada: "assets/cine/stranger-things/portada.jpg",
+        nota: "Bicis de noche, cintas de casete y sintetizadores.",
+        escenas: [
+          {
+            episodio: "T01·E03",
+            titulo: "Las luces de Navidad en la pared",
+            archivo: "assets/cine/stranger-things/escena-luces.mp4",
+            nota: "Joyce comunicándose con Will a través del abecedario."
+          },
+          {
+            episodio: "T04·E04",
+            titulo: "Running Up That Hill",
+            archivo: "assets/cine/stranger-things/escena-kate-bush.mp4",
+            nota: "Max escapando del Upside Down."
+          }
+        ],
+        galeria: [
+          {
+            tipo: "Póster",
+            imagen: "assets/cine/stranger-things/poster-1.jpg",
+            descripcion: "Póster ilustrado estilo años 80."
+          },
+          {
+            tipo: "Frame",
+            imagen: "assets/cine/stranger-things/frame-1.jpg",
+            descripcion: "Hawkins de noche."
+          }
+        ],
+        curiosidades: [
+          {
+            etiqueta: "Origen",
+            titulo: "Iba a llamarse Montauk",
+            texto: "El proyecto original se titulaba 'Montauk' y fue rechazado por más de quince cadenas porque dudaban de una serie de terror protagonizada por niños pero pensada para adultos."
+          }
+        ]
+      },
+      {
+        titulo: "Skins",
+        creador: "Bryan Elsley & Jamie Brittain",
+        anio: "2007",
+        formato: "dvd",
+        portada: "assets/cine/skins/portada.jpg",
+        nota: "Bristol, desorden adolescente y una banda sonora irrepetible.",
+        escenas: [
+          {
+            episodio: "T01·E09",
+            titulo: "Wild World",
+            archivo: "assets/cine/skins/escena-wild-world.mp4",
+            nota: "El final de la primera temporada."
+          },
+          {
+            episodio: "T02·E07",
+            titulo: "Effy",
+            archivo: "assets/cine/skins/escena-effy.mp4",
+            nota: "Una de las escenas más icónicas de la serie."
+          }
+        ],
+        galeria: [
+          {
+            tipo: "Póster",
+            imagen: "assets/cine/skins/poster-1.jpg",
+            descripcion: "Primera generación."
+          },
+          {
+            tipo: "Frame",
+            imagen: "assets/cine/skins/frame-1.jpg",
+            descripcion: "Bristol."
+          }
+        ],
+        curiosidades: [
+          {
+            etiqueta: "Guion",
+            titulo: "Escrita por jóvenes reales",
+            texto: "Gran parte de la sala de guionistas tenía alrededor de 21 años (con asesores adolescentes) y los actores tenían prácticamente la misma edad que sus personajes, algo rarísimo en televisión."
+          }
+        ]
+      }
+    ]
+  },
 
   scroll: [
     {

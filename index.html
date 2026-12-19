@@ -5,6 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Para ti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/mesa.css" />
   <link rel="stylesheet" href="css/vinilo.css" />
@@ -23,7 +26,7 @@
     <div class="mesa-abanico">
       <button class="objeto objeto--vinilo" data-view="vinilo" aria-label="Abrir tocadiscos">
         <img src="assets/mesa/vinilo.png" alt="Disco de vinilo" />
-        <span class="objeto-etiqueta">Nuestra música</span>
+        <span class="objeto-etiqueta">Musicote</span>
       </button>
 
       <button class="objeto objeto--foto" data-view="foto" aria-label="Abrir cámara de fotos">
@@ -38,7 +41,6 @@
     </div>
 
     <a href="#scroll-zone" class="scroll-hint">
-      O baja para el caos ↓
     </a>
   </section>
 
@@ -46,7 +48,6 @@
   <section id="scroll-zone" class="scroll-zone">
     <header class="scroll-header">
       <h2>Archivo de tonterías</h2>
-      <p>Memes, stickers y vídeos que solo entendemos nosotros.</p>
     </header>
 
     <div id="scroll-feed" class="scroll-feed"></div>
@@ -55,7 +56,7 @@
   <!-- 3. VISTA: TIENDA DE VINILOS -->
   <div id="view-vinilo" class="vista vista--tienda" aria-hidden="true">
     <div class="tienda-fondo" aria-hidden="true"></div>
-    <button class="btn-volver" data-close>← Volver a la mesa</button>
+    <button class="btn-volver" data-close>← Volver al menú</button>
 
     <div class="tienda-contenedor" id="modulo-vinilo">
 
@@ -258,12 +259,258 @@
     </div>
   </div>
 
-  <!-- 5. VISTA: MUSEO DE CINE -->
-  <div id="view-cine" class="vista" aria-hidden="true">
+  <!-- 5. VISTA: MUSEO DE CINE (TV CRT + LECTOR DVD) -->
+  <div id="view-cine" class="vista vista--cine" aria-hidden="true">
+    <div class="cine-fondo" aria-hidden="true"></div>
     <button class="btn-volver" data-close>← Volver a la mesa</button>
-    <div class="vista-contenido" id="modulo-cine">
-      <h2>Museo de Cine</h2>
-      <p>Módulo pendiente de construir.</p>
+
+    <div class="cine-contenedor" id="modulo-cine">
+
+      <!-- SALA DE PROYECCIÓN: TV ANTIGUA + FICHA / EXTRAS -->
+      <div class="cine-escenario">
+
+        <!-- TELEVISOR CRT + LECTOR DVD FOTORREALISTA -->
+        <div class="tv-conjunto is-on" id="tv-conjunto">
+          <img
+            class="tv-hardware-img"
+            src="assets/cine/tv-dvd.png"
+            alt="Televisor antiguo CRT sobre lector de DVD"
+            draggable="false"
+          />
+
+          <!-- PANTALLA CRT INTERACTIVA -->
+          <div class="crt-pantalla" id="crt-pantalla">
+
+            <!-- 0. Pantalla apagada -->
+            <div class="crt-off" id="crt-off" hidden></div>
+
+            <!-- 1. Sin disco (salvapantallas real con logo oficial DVD Video) -->
+            <div class="crt-standby" id="crt-standby">
+              <span class="crt-av-osd" aria-hidden="true">AV1 · VIDEO</span>
+              <div class="dvd-logo-mover" id="dvd-logo-mover" aria-hidden="true">
+                <svg class="dvd-logo-svg" viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <mask id="dvd-disc-hole">
+                      <rect width="220" height="104" fill="#fff" />
+                      <ellipse cx="110" cy="67" rx="28" ry="5.5" fill="#000" />
+                    </mask>
+                  </defs>
+                  <text
+                    x="110"
+                    y="53"
+                    text-anchor="middle"
+                    fill="currentColor"
+                    font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif"
+                    font-weight="900"
+                    font-style="italic"
+                    font-size="56"
+                    letter-spacing="-2"
+                  >DVD</text>
+                  <ellipse cx="110" cy="67" rx="96" ry="15" fill="currentColor" mask="url(#dvd-disc-hole)" />
+                  <text
+                    x="113"
+                    y="98"
+                    text-anchor="middle"
+                    fill="currentColor"
+                    font-family="Arial, Helvetica, sans-serif"
+                    font-weight="700"
+                    font-size="14"
+                    letter-spacing="11"
+                  >VIDEO</text>
+                </svg>
+              </div>
+              <p class="crt-standby-msg">NO DISC — INSERTA UNA CAJA</p>
+            </div>
+
+            <!-- 2. Leyendo disco -->
+            <div class="crt-loading" id="crt-loading" hidden>
+              <span class="crt-loading-dot"></span>
+              <span id="crt-loading-texto">LEYENDO DISCO...</span>
+            </div>
+
+            <!-- 3. Menú principal de DVD dentro de la TV -->
+            <div class="crt-menu" id="crt-menu" hidden>
+              <img class="crt-menu-bg" id="crt-menu-bg" src="" alt="" />
+              <div class="crt-menu-capa">
+                <div class="crt-menu-head">
+                  <span class="crt-menu-formato" id="crt-menu-formato">BLU-RAY DISC</span>
+                  <h3 id="crt-menu-titulo">Título</h3>
+                  <p id="crt-menu-subtitulo">Director · Año</p>
+                </div>
+
+                <nav class="crt-menu-opciones" aria-label="Menú del disco">
+                  <button type="button" class="crt-opt" id="crt-opt-ver" data-cine-modo="ver">
+                    <span class="crt-opt-arrow">▶</span>
+                    <span id="crt-opt-ver-label">REPRODUCIR</span>
+                  </button>
+                  <button type="button" class="crt-opt" id="crt-opt-galeria" data-cine-modo="galeria">
+                    <span class="crt-opt-arrow">▶</span>
+                    <span>PÓSTERS Y FRAMES</span>
+                  </button>
+                  <button type="button" class="crt-opt" id="crt-opt-curiosidades" data-cine-modo="curiosidades">
+                    <span class="crt-opt-arrow">▶</span>
+                    <span>CURIOSIDADES Y EXTRAS</span>
+                  </button>
+                </nav>
+              </div>
+            </div>
+
+            <!-- 4. Reproductor de vídeo (película o escena emblemática) -->
+            <div class="crt-video-view" id="crt-video-view" hidden>
+              <video id="crt-video" class="crt-video" playsinline controls preload="metadata" hidden></video>
+              <iframe
+                id="crt-embed"
+                class="crt-embed"
+                src=""
+                title="Reproductor externo"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                hidden
+              ></iframe>
+              <div class="crt-video-vacio" id="crt-video-vacio" hidden>
+                <p id="crt-video-vacio-msg">Aún no hay vídeo añadido para este disco.</p>
+                <a id="crt-video-link" class="crt-ext-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                  Abrir enlace externo ↗
+                </a>
+              </div>
+              <div class="crt-topbar">
+                <span class="crt-topbar-tag" id="crt-video-titulo">PLAY</span>
+                <button type="button" class="crt-topbar-btn" data-cine-modo="menu">MENU</button>
+              </div>
+            </div>
+
+            <!-- 5. Galería de pósters, artes y frames -->
+            <div class="crt-galeria-view" id="crt-galeria-view" hidden>
+              <img id="crt-gal-bg" class="crt-gal-bg" src="" alt="" aria-hidden="true" />
+              <img id="crt-gal-img" class="crt-gal-img" src="" alt="" />
+
+              <div class="crt-topbar">
+                <span class="crt-topbar-tag" id="crt-gal-tag">FRAME · 01/01</span>
+                <div class="crt-topbar-actions">
+                  <button type="button" class="crt-topbar-btn" id="crt-gal-ampliar">AMPLIAR</button>
+                  <button type="button" class="crt-topbar-btn" data-cine-modo="menu">MENU</button>
+                </div>
+              </div>
+
+              <div class="crt-gal-pie" id="crt-gal-pie">
+                <p id="crt-gal-desc"></p>
+              </div>
+            </div>
+
+            <!-- 6. Extras: Curiosidades y citas -->
+            <div class="crt-curiosidades-view" id="crt-curiosidades-view" hidden>
+              <div class="crt-topbar">
+                <span class="crt-topbar-tag" id="crt-cur-contador">EXTRA · 01/01</span>
+                <button type="button" class="crt-topbar-btn" data-cine-modo="menu">MENU</button>
+              </div>
+
+              <div class="crt-cur-cuerpo">
+                <span class="crt-cur-etiqueta" id="crt-cur-etiqueta">CURIOSIDAD</span>
+                <h4 id="crt-cur-titulo"></h4>
+                <p id="crt-cur-texto"></p>
+              </div>
+
+              <div class="crt-cur-nav">
+                <button type="button" class="crt-topbar-btn" id="crt-cur-prev">◀ ANTERIOR</button>
+                <button type="button" class="crt-topbar-btn" id="crt-cur-next">SIGUIENTE ▶</button>
+              </div>
+            </div>
+
+            <!-- Estática analógica, líneas CRT y flash de encendido -->
+            <div class="crt-static" id="crt-static" aria-hidden="true"></div>
+            <div class="crt-scanlines" aria-hidden="true"></div>
+            <div class="crt-power-flash" id="crt-power-flash" aria-hidden="true"></div>
+          </div>
+
+          <!-- LED de encendido del televisor -->
+          <span class="tv-led" id="tv-led" aria-hidden="true"></span>
+
+          <!-- Animación del disco entrando/saliendo de la ranura del DVD -->
+          <div class="dvd-bandeja-wrap" id="dvd-bandeja-wrap" aria-hidden="true">
+            <div class="dvd-disco-anim" id="dvd-disco-anim">
+              <img class="dvd-disco-base" src="assets/cine/disco-dvd.png" alt="" />
+              <img class="dvd-disco-art" id="dvd-disco-art" src="" alt="" hidden />
+            </div>
+          </div>
+
+          <!-- Display luminoso VFD del lector DVD -->
+          <div class="dvd-vfd" id="dvd-vfd" aria-live="polite">NO DISC</div>
+
+          <!-- Botones físicos interactivos sobre la TV y el lector DVD -->
+          <button type="button" class="dvd-hit dvd-hit--tvpower" id="tv-btn-power" aria-label="Encender o apagar televisor" title="TV Power"></button>
+          <button type="button" class="dvd-hit dvd-hit--power" id="dvd-btn-power" aria-label="Encender o apagar lector DVD" title="Power"></button>
+          <button type="button" class="dvd-hit dvd-hit--eject" id="dvd-btn-eject" aria-label="Expulsar disco" title="Expulsar disco (Eject)"></button>
+          <button type="button" class="dvd-hit dvd-hit--play" id="dvd-btn-play" aria-label="Reproducir" title="Play"></button>
+          <button type="button" class="dvd-hit dvd-hit--pause" id="dvd-btn-pause" aria-label="Pausar" title="Pausa"></button>
+          <button type="button" class="dvd-hit dvd-hit--stop" id="dvd-btn-stop" aria-label="Detener y volver al menú" title="Stop / Menú DVD"></button>
+          <button type="button" class="dvd-hit dvd-hit--prev" id="dvd-btn-prev" aria-label="Anterior" title="Anterior (⏮)"></button>
+          <button type="button" class="dvd-hit dvd-hit--next" id="dvd-btn-next" aria-label="Siguiente" title="Siguiente (⏭)"></button>
+        </div>
+
+        <!-- PANEL LATERAL: FICHA, MANDO Y SELECTOR DE CLIPS / PÓSTERS / EXTRAS -->
+        <aside class="ficha-cine">
+          <div class="ficha-cine-head">
+            <p class="ficha-cine-tag" id="cine-tag">VIDEOCLUB PRIVADO</p>
+            <h2 id="cine-titulo">Mete un disco en el DVD</h2>
+            <p class="ficha-cine-meta" id="cine-meta">Películas, pósters, frames y escenas míticas</p>
+          </div>
+
+          <blockquote class="ficha-cine-nota" id="cine-nota" hidden></blockquote>
+
+          <!-- Selector rápido de sección del disco -->
+          <div class="cine-modos" role="tablist" aria-label="Secciones del disco">
+            <button type="button" class="cine-modo-btn is-active" data-cine-modo="menu">Menú</button>
+            <button type="button" class="cine-modo-btn" data-cine-modo="ver" id="tab-cine-ver">Ver</button>
+            <button type="button" class="cine-modo-btn" data-cine-modo="galeria">Pósters</button>
+            <button type="button" class="cine-modo-btn" data-cine-modo="curiosidades">Curiosidades</button>
+          </div>
+
+          <!-- Lista contextual según lo que se esté viendo (escenas, miniaturas o extras) -->
+          <div class="cine-panel-dinamico" id="cine-panel-dinamico">
+            <p class="cine-panel-ayuda">
+              Elige cualquier caja de Blu-ray o DVD de las estanterías de abajo para meterla en el lector.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- DOS ESTANTERÍAS: PELÍCULAS Y SERIES -->
+      <section class="estanterias-cine" aria-label="Colección de discos">
+
+        <div class="estanteria-bloque">
+          <div class="estanteria-rotulo">
+            <span class="estanteria-etiqueta">Películas</span>
+            <span class="estanteria-contador" id="count-peliculas"></span>
+          </div>
+          <div class="estanteria-madera">
+            <div class="estanteria-fila" id="estante-peliculas"></div>
+            <div class="estanteria-balda" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="estanteria-bloque">
+          <div class="estanteria-rotulo">
+            <span class="estanteria-etiqueta estanteria-etiqueta--serie">Series · Escenas emblemáticas</span>
+            <span class="estanteria-contador" id="count-series"></span>
+          </div>
+          <div class="estanteria-madera">
+            <div class="estanteria-fila" id="estante-series"></div>
+            <div class="estanteria-balda" aria-hidden="true"></div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- LIGHTBOX NÍTIDO PARA ADMIRAR PÓSTERS Y FRAMES SIN LÍNEAS CRT -->
+    <div class="cine-lightbox" id="cine-lightbox" hidden>
+      <button type="button" class="cine-lightbox-close" id="cine-lightbox-close" aria-label="Cerrar imagen">✕</button>
+      <button type="button" class="cine-lightbox-nav cine-lightbox-nav--prev" id="cine-lightbox-prev" aria-label="Imagen anterior">‹</button>
+      <figure class="cine-lightbox-figura">
+        <img id="cine-lightbox-img" src="" alt="" />
+        <figcaption id="cine-lightbox-cap"></figcaption>
+      </figure>
+      <button type="button" class="cine-lightbox-nav cine-lightbox-nav--next" id="cine-lightbox-next" aria-label="Imagen siguiente">›</button>
     </div>
   </div>
 
