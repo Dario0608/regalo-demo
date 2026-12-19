@@ -1,0 +1,551 @@
+/* --- MÓDULO CÁMARA DIGITAL POV FOTORREALISTA --- */
+.vista--camara {
+  padding: 0;
+  background: #14100d;
+}
+
+/* Fondo POV desenfocado */
+.camara-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #1c1510;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.12), rgba(10, 7, 5, 0.72)),
+    url("../assets/fotos/fondo-camara.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(5px) saturate(1.04);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.camara-escenario {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  width: 100%;
+  padding: 4rem 1.25rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenedor proporcional exacto a camara-trasera.png (16:9) */
+.digicam {
+  position: relative;
+  width: min(96vw, 1100px);
+  aspect-ratio: 16 / 9;
+  user-select: none;
+  filter: drop-shadow(0 36px 50px rgba(0, 0, 0, 0.78));
+}
+
+.digicam-cuerpo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* --- PANTALLA LCD PASIVA (NO INTERACTIVA, SOLO VISOR) --- */
+.digicam-lcd {
+  position: absolute;
+  left: 21.55%;
+  top: 25.35%;
+  width: 40.25%;
+  height: 53.35%;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #060709;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.9),
+    0 0 18px rgba(175, 215, 255, 0.08);
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+}
+
+/* Garantiza que ningún elemento oculto se cuele en pantalla */
+.digicam-lcd [hidden] {
+  display: none !important;
+}
+
+.lcd-media-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #060709;
+  overflow: hidden;
+}
+
+/* Fondo ambiental desenfocado para fotos verticales o muy panorámicas */
+.lcd-bg {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  image-orientation: from-image;
+  filter: blur(18px) brightness(0.32) saturate(0.88);
+  z-index: 1;
+}
+
+/* Foto o vídeo principal: siempre entero, sin recortar ni estirar */
+.lcd-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  image-orientation: from-image;
+  z-index: 2;
+  transform: scale(var(--lcd-zoom, 1));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sombra suave para despegar las fotos verticales del fondo ambiental */
+.digicam-lcd.is-portrait .lcd-media {
+  filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.85));
+}
+
+.lcd-vacio {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  color: rgba(230, 240, 250, 0.65);
+  font-size: clamp(0.65rem, 1.1vw, 0.9rem);
+  letter-spacing: 0.14em;
+}
+
+/* Parpadeo rápido al cambiar de imagen */
+.lcd-shutter {
+  position: absolute;
+  inset: 0;
+  background: #050608;
+  opacity: 0;
+  z-index: 6;
+  transition: opacity 0.08s ease;
+}
+
+.lcd-shutter.is-flash {
+  opacity: 1;
+}
+
+/* --- OSD RETRO DENTRO DEL LCD --- */
+.lcd-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(6px, 1vw, 11px);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.7);
+}
+
+.lcd-hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.54rem, 0.92vw, 0.78rem);
+  color: #f4f7f8;
+  transition: opacity 0.2s ease;
+}
+
+.lcd-badges,
+.lcd-status-right {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+}
+
+.lcd-modo-icon {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.08em 0.32em;
+  background: rgba(66, 179, 98, 0.9);
+  color: #09130b;
+  font-weight: 700;
+  border-radius: 2px;
+  font-size: 0.82em;
+}
+
+.lcd-video-estado {
+  padding: 0.08em 0.36em;
+  border: 1px solid rgba(248, 113, 113, 0.85);
+  background: rgba(0, 0, 0, 0.52);
+  color: #fca5a5;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+}
+
+.lcd-video-estado.is-playing {
+  border-color: rgba(74, 222, 128, 0.9);
+  color: #86efac;
+}
+
+.lcd-zoom-badge,
+.lcd-auto-badge {
+  padding: 0.08em 0.34em;
+  border-radius: 2px;
+  font-size: 0.8em;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.9);
+  color: #1a1207;
+}
+
+.lcd-auto-badge {
+  background: rgba(56, 189, 248, 0.88);
+  color: #061824;
+}
+
+.lcd-contador {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* Icono de batería clásico de cámara digital */
+.lcd-bateria {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 21px;
+  height: 10px;
+  border: 1.5px solid #e5ece8;
+  border-radius: 2px;
+  padding: 1.5px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.lcd-bateria::after {
+  content: "";
+  position: absolute;
+  right: -3.5px;
+  top: 2px;
+  width: 2.5px;
+  height: 4px;
+  background: #e5ece8;
+  border-radius: 0 1px 1px 0;
+}
+
+.lcd-bateria-nivel {
+  width: 82%;
+  height: 100%;
+  background: #4ade80;
+}
+
+.lcd-hud-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  transition: opacity 0.2s ease;
+}
+
+/* Solo añade degradado inferior cuando hay nota, lugar o barra de vídeo */
+.lcd-hud-bottom.has-backdrop {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.18) 72%, transparent);
+  margin: 0 calc(clamp(6px, 1vw, 11px) * -1) calc(clamp(6px, 1vw, 11px) * -1);
+  padding: 0.9rem clamp(6px, 1vw, 11px) clamp(6px, 1vw, 11px);
+}
+
+.lcd-video-barra {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: clamp(0.48rem, 0.78vw, 0.68rem);
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.lcd-video-track {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+
+.lcd-video-fill {
+  width: 0%;
+  height: 100%;
+  background: #f59e0b;
+}
+
+.lcd-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.lcd-nota {
+  flex: 1;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.56rem, 0.9vw, 0.8rem);
+  line-height: 1.3;
+  color: rgba(250, 248, 244, 0.95);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lcd-sello {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.lcd-lugar {
+  font-size: clamp(0.46rem, 0.72vw, 0.64rem);
+  color: rgba(255, 255, 255, 0.82);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Sello de fecha naranja clásico */
+.lcd-fecha {
+  font-size: clamp(0.54rem, 0.9vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ff9c38;
+  text-shadow: 0 0 6px rgba(255, 140, 20, 0.6), 0 1px 2px #000;
+}
+
+/* Modos del botón DISP: full -> date (solo fecha) -> clean (pantalla limpia) */
+.digicam-lcd[data-hud="date"] .lcd-hud-top,
+.digicam-lcd[data-hud="date"] .lcd-nota,
+.digicam-lcd[data-hud="date"] .lcd-lugar,
+.digicam-lcd[data-hud="date"] .lcd-video-barra {
+  opacity: 0;
+}
+
+.digicam-lcd[data-hud="date"] .lcd-hud-bottom.has-backdrop {
+  background: transparent;
+}
+
+.digicam-lcd[data-hud="clean"] .lcd-hud-top,
+.digicam-lcd[data-hud="clean"] .lcd-hud-bottom {
+  opacity: 0;
+}
+
+/* --- MODO MENU: CUADRÍCULA 3x3 PAGINADA (SIN SCROLL, SOLO CRUCETA) --- */
+.lcd-grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #090c10;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(6px, 0.9vw, 10px);
+  gap: 0.35rem;
+}
+
+.lcd-grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.52rem, 0.85vw, 0.72rem);
+  color: #fbbf24;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding-bottom: 0.25rem;
+  flex-shrink: 0;
+}
+
+.lcd-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(3px, 0.5vw, 6px);
+}
+
+.lcd-thumb {
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  background: #14181f;
+  overflow: hidden;
+}
+
+.lcd-thumb img,
+.lcd-thumb video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lcd-thumb-video-tag {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: clamp(0.42rem, 0.6vw, 0.55rem);
+  padding: 1px 3px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.lcd-thumb.is-selected {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 1px #fbbf24 inset;
+}
+
+/* Textura sutil de pantalla LCD + reflejo diagonal de cristal */
+.lcd-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background:
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 34%,
+      transparent 35%,
+      transparent 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.08) 0px,
+      rgba(0, 0, 0, 0.08) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* --- LED FÍSICO --- */
+.digicam-led {
+  position: absolute;
+  left: 70.1%;
+  top: 26.4%;
+  width: 1.55%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #86efac 0%, #22c55e 55%, rgba(34, 197, 94, 0) 75%);
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+  opacity: 0.88;
+  pointer-events: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.digicam-led.is-busy {
+  background: radial-gradient(circle, #fde68a 0%, #f59e0b 55%, rgba(245, 158, 11, 0) 75%);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.95);
+}
+
+/* --- ZONAS INTERACTIVAS SOBRE LOS BOTONES FÍSICOS --- */
+.cam-hit {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 9;
+  transition: background 0.14s ease, box-shadow 0.14s ease, transform 0.08s ease;
+}
+
+.cam-hit:hover,
+.cam-hit:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 2px rgba(255, 232, 185, 0.65);
+}
+
+.cam-hit:active,
+.cam-hit.is-pressed {
+  background: rgba(0, 0, 0, 0.24);
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+/* Botón superior de reproducción (▶) */
+.cam-hit--play {
+  left: 70.1%;
+  top: 36.8%;
+  width: 4.5%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+
+/* Rueda direccional de 4 sentidos + centro OK */
+.cam-hit--ok {
+  left: 74.4%;
+  top: 56.7%;
+  width: 5.1%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  z-index: 11;
+}
+
+.cam-hit--left {
+  left: 69.8%;
+  top: 56.7%;
+  width: 4.2%;
+  height: 10.5%;
+  border-radius: 999px 4px 4px 999px;
+}
+
+.cam-hit--right {
+  left: 79.0%;
+  top: 56.7%;
+  width: 4.2%;
+  height: 10.5%;
+  border-radius: 4px 999px 999px 4px;
+}
+
+.cam-hit--up {
+  left: 74.4%;
+  top: 48.5%;
+  width: 6.0%;
+  height: 7.4%;
+  border-radius: 999px 999px 4px 4px;
+}
+
+.cam-hit--down {
+  left: 74.4%;
+  top: 64.9%;
+  width: 6.0%;
+  height: 7.4%;
+  border-radius: 4px 4px 999px 999px;
+}
+
+/* Botones inferiores MENU y DISP */
+.cam-hit--menu {
+  left: 70.1%;
+  top: 76.2%;
+  width: 4.4%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+
+.cam-hit--disp {
+  left: 78.5%;
+  top: 76.2%;
+  width: 4.6%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+
+@media (max-width: 720px) {
+  .camara-escenario {
+    padding: 4rem 0.35rem 1.5rem;
+  }
+
+  .digicam {
+    width: 100%;
+  }
+}

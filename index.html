@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Para ti</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/mesa.css" />
+  <link rel="stylesheet" href="css/vinilo.css" />
+  <link rel="stylesheet" href="css/camara.css" />
+  <link rel="stylesheet" href="css/cine.css" />
+  <link rel="stylesheet" href="css/scroll.css" />
+  <link rel="stylesheet" href="css/mobile.css" />
+</head>
+
+<body>
+
+  <!-- 1. PORTADA: LA MESA -->
+  <section id="mesa" class="mesa">
+    <div class="mesa-luz" aria-hidden="true"></div>
+
+    <div class="mesa-abanico">
+      <button class="objeto objeto--vinilo" data-view="vinilo" aria-label="Abrir tocadiscos">
+        <img src="assets/mesa/vinilo.png" alt="Disco de vinilo" />
+        <span class="objeto-etiqueta">Nuestra música</span>
+      </button>
+
+      <button class="objeto objeto--foto" data-view="foto" aria-label="Abrir cámara de fotos">
+        <img src="assets/mesa/foto.png" alt="Foto impresa" />
+        <span class="objeto-etiqueta">Recuerdos</span>
+      </button>
+
+      <button class="objeto objeto--cine" data-view="cine" aria-label="Abrir museo de cine">
+        <img src="assets/mesa/cine.png" alt="Cinta de cine" />
+        <span class="objeto-etiqueta">Museo de cine</span>
+      </button>
+    </div>
+
+    <a href="#scroll-zone" class="scroll-hint">
+      O baja para el caos ↓
+    </a>
+  </section>
+
+  <!-- 2. ZONA SCROLL -->
+  <section id="scroll-zone" class="scroll-zone">
+    <header class="scroll-header">
+      <h2>Archivo de tonterías</h2>
+      <p>Memes, stickers y vídeos que solo entendemos nosotros.</p>
+    </header>
+
+    <div id="scroll-feed" class="scroll-feed"></div>
+  </section>
+
+  <!-- 3. VISTA: TIENDA DE VINILOS -->
+  <div id="view-vinilo" class="vista vista--tienda" aria-hidden="true">
+    <div class="tienda-fondo" aria-hidden="true"></div>
+    <button class="btn-volver" data-close>← Volver a la mesa</button>
+
+    <div class="tienda-contenedor" id="modulo-vinilo">
+
+      <!-- MOSTRADOR DE ESCUCHA: TOCADISCOS + FICHA -->
+      <div class="mostrador-escucha">
+
+        <div class="tocadiscos-real" id="tocadiscos">
+          <div class="tocadiscos-chasis">
+            <!-- Base fotográfica recortada al borde de madera -->
+            <img class="tocadiscos-base-img" src="assets/musica/tocadiscos-base.jpg"
+              alt="Base de tocadiscos de madera de nogal" draggable="false" />
+
+            <!-- Disco de vinilo giratorio -->
+            <div class="vinilo-capa" id="vinilo-capa">
+              <div class="vinilo-disco" id="vinilo-disco">
+                <img class="vinilo-img" src="assets/musica/disco-vinilo.png" alt="Disco de vinilo" draggable="false" />
+                <!-- Galleta central con la portada del disco -->
+                <div class="vinilo-galleta" id="vinilo-galleta">
+                  <img id="vinilo-portada" src="" alt="" hidden />
+                </div>
+                <div class="vinilo-centro" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Reflejo de luz fijo de la tienda (no gira) -->
+            <div class="vinilo-brillo-fijo" aria-hidden="true"></div>
+
+            <!-- Brazo fonocaptor pivoteado sobre la base de latón -->
+            <div class="brazo-anclaje" aria-hidden="true">
+              <img class="brazo-img" id="brazo-img" src="assets/musica/brazo-aguja.png" alt="" draggable="false" />
+            </div>
+
+            <!-- Zonas interactivas sobre el LED y botón físico del tocadiscos -->
+            <span class="tocadiscos-led-glow" aria-hidden="true"></span>
+            <button type="button" class="tocadiscos-power-hit" id="btn-power-fisico"
+              aria-label="Encender o pausar el tocadiscos" title="Play / Pausa"></button>
+          </div>
+        </div>
+
+        <!-- Ficha del álbum y lista de pistas -->
+        <aside class="ficha-vinilo">
+          <p class="ficha-caja-tag" id="cancion-origen">Mostrador de escucha</p>
+          <h2 id="cancion-titulo">Elige un álbum de las cajas</h2>
+          <p class="ficha-artista" id="cancion-artista">—</p>
+          <p class="ficha-album" id="cancion-album" hidden></p>
+          <blockquote class="ficha-nota" id="cancion-nota" hidden></blockquote>
+
+          <div class="reproductor-progreso">
+            <span id="tiempo-actual">0:00</span>
+            <input type="range" id="barra-progreso" min="0" max="100" value="0" aria-label="Progreso de la canción" />
+            <span id="tiempo-total">0:00</span>
+          </div>
+
+          <div class="reproductor-controles">
+            <button id="btn-prev" class="ctrl-btn" aria-label="Pista anterior">⏮</button>
+            <button id="btn-play" class="ctrl-btn ctrl-btn--play" aria-label="Reproducir o pausar">▶</button>
+            <button id="btn-next" class="ctrl-btn" aria-label="Siguiente pista">⏭</button>
+          </div>
+
+          <p id="audio-aviso" class="audio-aviso" hidden></p>
+
+          <div class="ficha-pistas">
+            <p class="ficha-pistas-titulo">Lista de pistas</p>
+            <ul id="lista-pistas" class="pistas-lista"></ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- DOS CAJAS DE TIENDA DE VINILOS -->
+      <section class="cajas-seccion" aria-label="Cajas de discos">
+
+        <!-- Caja 1: Los que le gustan a ella -->
+        <div class="caja-vinilos">
+          <div class="caja-rotulo">
+            <span class="caja-etiqueta-papel">Los que te encantan</span>
+            <span class="caja-contador" id="count-favoritos"></span>
+          </div>
+          <div class="caja-interior">
+            <div class="caja-fila" id="crate-favoritos"></div>
+            <div class="caja-frente" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Caja 2: Recomendaciones tuyas -->
+        <div class="caja-vinilos">
+          <div class="caja-rotulo">
+            <span class="caja-etiqueta-papel">Mis recomendaciones</span>
+            <span class="caja-contador" id="count-recomendaciones"></span>
+          </div>
+          <div class="caja-interior">
+            <div class="caja-fila" id="crate-recomendaciones"></div>
+            <div class="caja-frente" aria-hidden="true"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <audio id="audio-player" preload="metadata"></audio>
+    </div>
+  </div>
+
+  <!-- 4. VISTA: CÁMARA DIGITAL POV -->
+  <div id="view-foto" class="vista vista--camara" aria-hidden="true">
+    <div class="camara-fondo" aria-hidden="true"></div>
+    <button class="btn-volver" data-close>← Volver a la mesa</button>
+
+    <div class="camara-escenario" id="modulo-camara">
+
+      <!-- CÁMARA EN PRIMERA PERSONA (16:9 proporcional) -->
+      <div class="digicam" id="digicam">
+        <img class="digicam-cuerpo" src="assets/fotos/camara-trasera.png" alt="Cámara digital compacta vista por detrás"
+          draggable="false" />
+
+        <!-- PANTALLA LCD PASIVA (SOLO INDICADORES ANALÓGICOS, SIN BOTONES) -->
+        <div class="digicam-lcd" id="digicam-lcd" data-hud="full">
+          <div class="lcd-media-wrap" id="lcd-media-wrap">
+            <!-- Relleno ambiental suave solo cuando la foto es vertical o muy panorámica -->
+            <img id="lcd-bg" class="lcd-bg" src="" alt="" aria-hidden="true" hidden />
+            <img id="lcd-img" class="lcd-media" src="" alt="" hidden />
+            <video id="lcd-video" class="lcd-media" playsinline preload="metadata" hidden></video>
+            <div id="lcd-vacio" class="lcd-vacio" hidden>NO FILE</div>
+          </div>
+
+          <!-- Parpadeo negro breve al cambiar de recuerdo -->
+          <div class="lcd-shutter" id="lcd-shutter" aria-hidden="true"></div>
+
+          <!-- OSD RETRO DE CÁMARA DIGITAL -->
+          <div class="lcd-hud" id="lcd-hud">
+            <div class="lcd-hud-top">
+              <div class="lcd-badges">
+                <span class="lcd-modo-icon" id="lcd-modo-icon">▶</span>
+                <span class="lcd-video-estado" id="lcd-video-estado" hidden>MOV ⏸</span>
+                <span class="lcd-zoom-badge" id="lcd-zoom-badge" hidden>1.0x</span>
+                <span class="lcd-auto-badge" id="lcd-auto-badge" hidden>AUTO</span>
+              </div>
+              <div class="lcd-status-right">
+                <span class="lcd-contador" id="lcd-contador">000/000</span>
+                <span class="lcd-bateria" aria-hidden="true">
+                  <span class="lcd-bateria-nivel"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="lcd-hud-bottom" id="lcd-hud-bottom">
+              <div class="lcd-video-barra" id="lcd-video-barra" hidden>
+                <span id="lcd-video-tiempo">00:00</span>
+                <div class="lcd-video-track">
+                  <div class="lcd-video-fill" id="lcd-video-fill"></div>
+                </div>
+                <span id="lcd-video-duracion">00:00</span>
+              </div>
+
+              <div class="lcd-meta-row">
+                <p class="lcd-nota" id="lcd-nota" hidden></p>
+                <div class="lcd-sello">
+                  <span class="lcd-lugar" id="lcd-lugar" hidden></span>
+                  <span class="lcd-fecha" id="lcd-fecha" hidden></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODO MENU: CUADRÍCULA INDEX 3x3 PAGINADA -->
+          <div class="lcd-grid-overlay" id="lcd-grid-overlay" hidden>
+            <div class="lcd-grid-header">
+              <span>INDEX</span>
+              <span id="lcd-grid-pos">001/001</span>
+            </div>
+            <div class="lcd-grid" id="lcd-grid"></div>
+          </div>
+
+          <!-- Textura de píxeles LCD y reflejo sutil de cristal -->
+          <div class="lcd-glass" aria-hidden="true"></div>
+        </div>
+
+        <!-- LED FÍSICO DE ESTADO -->
+        <span class="digicam-led" id="digicam-led" aria-hidden="true"></span>
+
+        <!-- ÚNICOS CONTROLES INTERACTIVOS: LOS BOTONES FÍSICOS DE LA CÁMARA -->
+        <button type="button" class="cam-hit cam-hit--play" id="cam-btn-play" aria-label="Reproducir o pausar"
+          title="Play / Pausa"></button>
+
+        <button type="button" class="cam-hit cam-hit--up" id="cam-btn-up" aria-label="Acercar zoom o subir"
+          title="Zoom + / Arriba"></button>
+        <button type="button" class="cam-hit cam-hit--down" id="cam-btn-down" aria-label="Alejar zoom o bajar"
+          title="Zoom - / Abajo"></button>
+        <button type="button" class="cam-hit cam-hit--left" id="cam-btn-left" aria-label="Anterior"
+          title="Anterior"></button>
+        <button type="button" class="cam-hit cam-hit--right" id="cam-btn-right" aria-label="Siguiente"
+          title="Siguiente"></button>
+        <button type="button" class="cam-hit cam-hit--ok" id="cam-btn-ok" aria-label="Aceptar o reproducir"
+          title="OK / Play"></button>
+
+        <button type="button" class="cam-hit cam-hit--menu" id="cam-btn-menu" aria-label="Abrir índice de miniaturas"
+          title="MENU"></button>
+        <button type="button" class="cam-hit cam-hit--disp" id="cam-btn-disp"
+          aria-label="Cambiar indicadores en pantalla" title="DISP"></button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5. VISTA: MUSEO DE CINE -->
+  <div id="view-cine" class="vista" aria-hidden="true">
+    <button class="btn-volver" data-close>← Volver a la mesa</button>
+    <div class="vista-contenido" id="modulo-cine">
+      <h2>Museo de Cine</h2>
+      <p>Módulo pendiente de construir.</p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

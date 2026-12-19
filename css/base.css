@@ -1,0 +1,71 @@
+:root {
+  --bg-mesa: #2b211a;       /* Base provisional antes de poner foto de mesa */
+  --bg-scroll: #141414;
+  --bg-vista: #111111;
+  --texto: #f4efe6;
+  --texto-suave: #a89f91;
+  --acento: #d97757;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg-scroll);
+  color: var(--texto);
+  overflow-x: hidden;
+}
+
+/* --- VISTAS (OVERLAYS) --- */
+.vista {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-vista);
+  z-index: 100;
+  padding: 2rem;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.98);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.vista.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.btn-volver {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texto);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 110;
+}
+
+.btn-volver:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.vista-contenido {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}

@@ -1,0 +1,166 @@
+/* --- LA MESA --- */
+.mesa {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem 5rem;
+  overflow: hidden;
+  /* Foto real de la mesa + color de respaldo mientras la añades */
+  background-color: #2b211a;
+  background-image: url("../assets/mesa/fondo-mesa.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Iluminación cálida cenital (viñeta suave en las esquinas) */
+.mesa-luz {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 232, 200, 0.08) 0%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+/* Escenario donde se montan los objetos en abanico */
+.mesa-abanico {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 760px);
+  height: clamp(300px, 55vh, 460px);
+}
+
+.objeto {
+  position: absolute;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: center bottom;
+  transform: rotate(var(--rot));
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    z-index 0s linear 0.18s;
+}
+
+.objeto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
+  transition: filter 0.38s ease;
+}
+
+/* Posición en abanico (orden de capas: vinilo detrás → foto en medio → cine delante) */
+.objeto--vinilo {
+  width: 46%;
+  left: 3%;
+  top: 15%;
+  z-index: 1;
+  --rot: -14deg;
+}
+
+.objeto--foto {
+  width: 38%;
+  left: 31%;
+  top: 7%;
+  z-index: 2;
+  --rot: -2deg;
+}
+
+.objeto--cine {
+  width: 44%;
+  right: 3%;
+  top: 17%;
+  z-index: 3;
+  --rot: 14deg;
+}
+
+/* Efecto de levantar el objeto al pasar el ratón o enfocar */
+.objeto:hover,
+.objeto:focus-visible {
+  z-index: 10;
+  outline: none;
+  transform: translateY(-28px) rotate(calc(var(--rot) * 0.35)) scale(1.06);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    z-index 0s;
+}
+
+.objeto:hover img,
+.objeto:focus-visible img {
+  filter: drop-shadow(0 30px 32px rgba(0, 0, 0, 0.72));
+}
+
+/* Atenúa ligeramente los otros dos para dar foco al elegido */
+.mesa-abanico:has(.objeto:hover) .objeto:not(:hover) img {
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45)) brightness(0.8);
+}
+
+/* Etiqueta discreta que aparece al señalar */
+.objeto-etiqueta {
+  position: absolute;
+  left: 50%;
+  bottom: -2.2rem;
+  transform: translateX(-50%) translateY(6px);
+  background: rgba(18, 15, 13, 0.84);
+  backdrop-filter: blur(6px);
+  color: var(--texto);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.objeto:hover .objeto-etiqueta,
+.objeto:focus-visible .objeto-etiqueta {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.75rem;
+  z-index: 2;
+  color: rgba(244, 239, 230, 0.75);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-hint:hover {
+  color: var(--texto);
+  transform: translateY(3px);
+}
+
+/* En móvil (sin hover), dejamos las etiquetas suavemente visibles */
+@media (hover: none) {
+  .objeto-etiqueta {
+    opacity: 0.9;
+    transform: translateX(-50%) translateY(0);
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .mesa-abanico {
+    height: 300px;
+  }
+  .objeto--vinilo { width: 52%; left: 0; top: 20%; }
+  .objeto--foto   { width: 44%; left: 28%; top: 10%; }
+  .objeto--cine   { width: 50%; right: 0; top: 22%; }
+}

@@ -1,0 +1,689 @@
+/* --- MÓDULO TIENDA DE VINILOS Y TOCADISCOS FOTORREALISTA --- */
+.vista--tienda {
+  --arm-rest: -2deg;   /* Brazo descansando sobre la madera */
+  --arm-start: 24deg;  /* Aguja aterrizando en el primer surco */
+  --arm-end: 44deg;    /* Aguja al final del disco */
+  padding: 0;
+  background: #140f0c;
+}
+
+/* Fondo de la tienda de vinilos con bokeh oscuro */
+.tienda-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #16100c;
+  background-image:
+    linear-gradient(to bottom, rgba(16, 11, 8, 0.58), rgba(14, 10, 8, 0.88)),
+    url("../assets/musica/fondo-tienda.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px) saturate(1.05);
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.tienda-contenedor {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  min-height: 100%;
+  padding: 4.75rem 1.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* --- MOSTRADOR: TOCADISCOS + FICHA --- */
+.mostrador-escucha {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(300px, 560px) 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.tocadiscos-real {
+  width: 100%;
+  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.78));
+}
+
+/* Recorte exacto al marco de madera de tocadiscos-base.jpg (ratio 1.29:1) */
+.tocadiscos-chasis {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.29 / 1;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.tocadiscos-base-img {
+  position: absolute;
+  width: 127.6%;
+  height: auto;
+  max-width: none;
+  left: -13.8%;
+  top: -11.5%;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Disco de vinilo encajado en el plato */
+.vinilo-capa {
+  position: absolute;
+  left: 38.4%;
+  top: 50.2%;
+  width: 70%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 3;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.vinilo-capa.is-swapping {
+  transform: translate(-50%, -62%) scale(1.06);
+  opacity: 0.25;
+}
+
+.vinilo-disco {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: girar-vinilo 2.4s linear infinite;
+  animation-play-state: paused;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+.tocadiscos-real.is-playing .vinilo-disco {
+  animation-play-state: running;
+}
+
+@keyframes girar-vinilo {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.vinilo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.vinilo-galleta {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--acento);
+  overflow: hidden;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+.vinilo-galleta img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vinilo-centro {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3.2%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 2;
+  background: radial-gradient(circle at 35% 35%, #f0f0f0, #777);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* Brillo ambiental fijo sobre el disco */
+.vinilo-brillo-fijo {
+  position: absolute;
+  left: 38.4%;
+  top: 50.2%;
+  width: 63%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 4;
+  pointer-events: none;
+  background: conic-gradient(
+    from 18deg,
+    transparent 0deg 28deg,
+    rgba(255, 232, 200, 0.09) 46deg 66deg,
+    transparent 85deg 205deg,
+    rgba(255, 232, 200, 0.06) 225deg 245deg,
+    transparent 265deg 360deg
+  );
+}
+
+/* Brazo fonocaptor anclado exactamente sobre la base de latón */
+.brazo-anclaje {
+  position: absolute;
+  left: 80.4%;
+  top: 25.2%;
+  width: 39%;
+  aspect-ratio: 2 / 3;
+  transform: translate(-49.5%, -24.5%);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.brazo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 49.5% 24.5%;
+  transform: rotate(var(--arm-angle, var(--arm-rest)));
+  filter: drop-shadow(11px 16px 12px rgba(0, 0, 0, 0.65));
+  transition:
+    transform 0.85s cubic-bezier(0.28, 0.84, 0.35, 1),
+    filter 0.7s ease;
+}
+
+.tocadiscos-real.is-playing .brazo-img {
+  filter: drop-shadow(2px 4px 5px rgba(0, 0, 0, 0.62));
+}
+
+.tocadiscos-real.is-tracking .brazo-img {
+  transition: filter 0.5s ease;
+}
+
+/* Luz LED encendida sobre la bombilla real de la foto */
+.tocadiscos-led-glow {
+  position: absolute;
+  left: 78.2%;
+  top: 82.5%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 175, 55, 0.95), rgba(255, 115, 20, 0) 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.35s ease;
+}
+
+.tocadiscos-real.is-playing .tocadiscos-led-glow {
+  opacity: 1;
+}
+
+/* Botón físico invisible encima del botón metálico de la foto */
+.tocadiscos-power-hit {
+  position: absolute;
+  left: 87.1%;
+  top: 82.5%;
+  width: 9%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 8;
+}
+
+.tocadiscos-power-hit:hover {
+  box-shadow: 0 0 0 2px rgba(255, 210, 145, 0.55);
+}
+
+/* --- PANEL FICHA --- */
+.ficha-vinilo {
+  background: rgba(20, 14, 11, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 230, 198, 0.14);
+  border-radius: 18px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.ficha-caja-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.ficha-vinilo h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.ficha-artista {
+  color: var(--texto-suave);
+  font-size: 1rem;
+  margin-top: -0.55rem;
+}
+
+.ficha-album {
+  font-size: 0.85rem;
+  color: rgba(244, 239, 230, 0.65);
+  margin-top: -0.75rem;
+}
+
+.ficha-nota {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--acento);
+  color: rgba(244, 239, 230, 0.88);
+  font-style: italic;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.reproductor-progreso {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.reproductor-progreso input[type="range"] {
+  flex: 1;
+  accent-color: var(--acento);
+  cursor: pointer;
+}
+
+.reproductor-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ctrl-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--texto);
+  font-size: 1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.ctrl-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.ctrl-btn:active { transform: scale(0.94); }
+
+.ctrl-btn--play {
+  width: 56px;
+  height: 56px;
+  background: var(--acento);
+  border-color: transparent;
+  color: #16100c;
+  font-size: 1.2rem;
+}
+
+.ctrl-btn--play:hover { background: #e58868; }
+
+.audio-aviso {
+  font-size: 0.8rem;
+  color: #f2c48d;
+  background: rgba(242, 196, 141, 0.12);
+  border: 1px solid rgba(242, 196, 141, 0.28);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+}
+
+/* --- LISTA DE PISTAS DEL ÁLBUM --- */
+.ficha-pistas {
+  border-top: 1px solid rgba(255, 230, 198, 0.14);
+  padding-top: 0.85rem;
+}
+
+.ficha-pistas-titulo {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  margin-bottom: 0.5rem;
+}
+
+.pistas-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-height: 215px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: #6b4c35 transparent;
+}
+
+.pista-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(244, 239, 230, 0.8);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pista-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texto);
+}
+
+.pista-btn.is-current {
+  background: rgba(217, 119, 87, 0.18);
+  color: #fff;
+  font-weight: 600;
+}
+
+.pista-num {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+  width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.pista-btn.is-current .pista-num {
+  color: var(--acento);
+}
+
+.pista-titulo {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- DOS CAJAS DE TIENDA DE VINILOS --- */
+.cajas-seccion {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.caja-vinilos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.caja-rotulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.25rem;
+}
+
+.caja-etiqueta-papel {
+  display: inline-block;
+  background: #efe5d3;
+  color: #241911;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: 3px;
+  transform: rotate(-1deg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.caja-contador {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+/* Contenedor de la caja: arriba abierto, abajo madera */
+.caja-interior {
+  position: relative;
+  perspective: 900px;
+  overflow: visible;
+  padding: 0;
+}
+
+/* Pared trasera y laterales de madera (más baja que los discos para que sobresalgan) */
+.caja-interior::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 136px;
+  z-index: 0;
+  pointer-events: none;
+  border-left: 10px solid #4e3523;
+  border-right: 10px solid #4e3523;
+  border-top: 4px solid #6b4b34;
+  border-radius: 6px 6px 8px 8px;
+  background: linear-gradient(180deg, #1b120c 0%, #2a1c13 75%, #160f0a 100%);
+  box-shadow:
+    inset 0 18px 26px rgba(0, 0, 0, 0.72),
+    0 18px 34px rgba(0, 0, 0, 0.65);
+}
+
+/* Fila horizontal entre los dos laterales de madera */
+.caja-fila {
+  position: relative;
+  z-index: 2;
+  margin: 0 10px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 230px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* padding-top reserva sitio para que los discos suban en hover sin cortarse */
+  padding: 48px 22px 26px;
+  scrollbar-width: thin;
+  scrollbar-color: #73523a #231710;
+}
+
+.caja-fila::-webkit-scrollbar {
+  height: 8px;
+}
+
+.caja-fila::-webkit-scrollbar-track {
+  background: #231710;
+  border-radius: 999px;
+}
+
+.caja-fila::-webkit-scrollbar-thumb {
+  background: #73523a;
+  border-radius: 999px;
+}
+
+.caja-fila::-webkit-scrollbar-thumb:hover {
+  background: #966d4e;
+}
+
+.caja-vacia {
+  margin: auto auto 58px;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(244, 239, 230, 0.52);
+  text-align: center;
+  padding: 1rem 0.5rem;
+}
+
+/* Portada de cada álbum apilada en fila de izquierda a derecha */
+.funda-card {
+  position: relative;
+  flex: 0 0 156px;
+  height: 156px;
+  margin-left: -48px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 240, 220, 0.36);
+  border-radius: 4px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  background: #221914;
+  transform-origin: center bottom;
+  transform: perspective(700px) rotateY(-8deg) translateY(0);
+  box-shadow: -10px 6px 18px rgba(0, 0, 0, 0.78);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    border-color 0.25s ease;
+}
+
+.funda-card:first-child {
+  margin-left: 0;
+}
+
+.funda-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Texto colocado justo encima de la tabla frontal del cajón */
+.funda-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 46px;
+  padding: 1.1rem 50px 0.45rem 0.55rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4) 60%, transparent);
+  color: #fff;
+  text-align: left;
+  pointer-events: none;
+}
+
+.funda-card:last-child .funda-overlay,
+.funda-card:hover .funda-overlay,
+.funda-card:focus-visible .funda-overlay,
+.funda-card.is-current .funda-overlay {
+  padding-right: 0.55rem;
+}
+
+.funda-overlay strong {
+  display: block;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.funda-overlay span {
+  display: block;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.76);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* El álbum activo queda ligeramente sacado del cajón */
+.funda-card.is-current {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 2px var(--acento), 0 14px 26px rgba(0, 0, 0, 0.85);
+  transform: perspective(700px) rotateY(0deg) translateY(-16px);
+  z-index: 15;
+}
+
+/* Al pasar el ratón, tira del disco hacia arriba sin mover a los vecinos */
+.funda-card:hover,
+.funda-card:focus-visible {
+  z-index: 30;
+  outline: none;
+  transform: perspective(700px) rotateY(0deg) translateY(-30px) scale(1.06);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.9);
+}
+
+/* Tabla frontal de madera que tapa solo el borde inferior de las portadas */
+.caja-frente {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 60px;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 0 0 8px 8px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.08) 0px,
+      rgba(0, 0, 0, 0.08) 2px,
+      transparent 2px,
+      transparent 18px
+    ),
+    linear-gradient(
+      180deg,
+      #735139 0%,
+      #593c28 46%,
+      #3b2618 48%,
+      #4f3624 52%,
+      #332014 100%
+    );
+  border-top: 2px solid #966d4e;
+  box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.42);
+}
+
+@media (max-width: 960px) {
+  .mostrador-escucha {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .cajas-seccion {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .caja-interior::before {
+    height: 112px;
+  }
+
+  .caja-fila {
+    min-height: 192px;
+    padding: 40px 16px 24px;
+  }
+
+  .funda-card {
+    flex: 0 0 128px;
+    height: 128px;
+    margin-left: -38px;
+  }
+
+  .funda-card:hover,
+  .funda-card:focus-visible {
+    transform: perspective(700px) rotateY(0deg) translateY(-22px) scale(1.05);
+  }
+
+  .funda-overlay {
+    bottom: 36px;
+  }
+
+  .caja-frente {
+    height: 48px;
+  }
+}

@@ -1,0 +1,23 @@
+/* --- ZONA SCROLL --- */
+.scroll-zone {
+  min-height: 100vh;
+  padding: 5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.scroll-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.scroll-header p {
+  color: var(--texto-suave);
+  margin-top: 0.5rem;
+}
+
+.scroll-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
